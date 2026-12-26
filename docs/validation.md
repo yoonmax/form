@@ -31,3 +31,7 @@ The table reports sampled world-space X displacement from the right cup's assemb
 | Web | 1920 × 1080 | 1,050 | 13.9 Mb/s | 48 kHz stereo |
 
 Both H.264 files decoded through 35 seconds at 30 fps. The first frame measured zero in the grayscale check. The largest adjacent changes outside the macro cuts occurred at the fast turns into and out of the driver, around frames 459 and 708. The engineering line enters after the headband clears the text area. The AAC mix measured −16.4 LUFS integrated and −1.3 dB true peak.
+
+## Production browser
+
+A fresh Chrome session opened [the public showcase](https://form-jade-psi.vercel.app) without authentication. The film reported a duration of 35 seconds and 1920 × 1080 decoded dimensions. Seeking through the waveform reached the particle passage. At a 390 × 844 viewport the model, exploded arrangement, Glacier finish, still gallery, film and keyboard seek worked with no horizontal scrolling. The browser reported no runtime errors and one dependency warning about Three.Clock in the renderer.

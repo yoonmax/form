@@ -2,7 +2,7 @@
 
 **Sound, refined.** A 35-second product film and interactive study of a fictional pair of wireless over-ear headphones.
 
-[Watch the film and inspect the product](https://github.com/yoonmax/form/releases/latest) · [4K master](https://github.com/yoonmax/form/releases/download/v1.0.0/FORM-4K.mp4) · [1080p film](https://github.com/yoonmax/form/releases/download/v1.0.0/FORM-1080p.mp4)
+[Watch the film and inspect the product](https://form-jade-psi.vercel.app) · [All downloads](https://github.com/yoonmax/form/releases/latest) · [4K master](https://github.com/yoonmax/form/releases/download/v1.0.0/FORM-4K.mp4) · [1080p film](https://github.com/yoonmax/form/releases/download/v1.0.0/FORM-1080p.mp4)
 
 ![FORM in dark studio](web/public/poster.webp)
 
