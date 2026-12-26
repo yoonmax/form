@@ -17,8 +17,8 @@ assert stream['color_transfer'] == 'bt709'
 assert stream['color_primaries'] == 'bt709'
 assert stream['pix_fmt'] == 'yuv420p'
 assert (stream['width'], stream['height']) == (3840, 2160)
-assert stream['avg_frame_rate'] == '30/1'
-assert stream['nb_frames'] == '210'
+assert stream['avg_frame_rate'] == '60/1'
+assert stream['nb_frames'] == '420'
 assert abs(float(stream['duration']) - 7) < 0.0001
 
 frames = subprocess.check_output([
@@ -27,10 +27,10 @@ frames = subprocess.check_output([
     '-f', 'rawvideo', '-'
 ])
 n = 128 * 72
-assert len(frames) == 210 * n
+assert len(frames) == 420 * n
 luma = []
 motion = []
-for i in range(210):
+for i in range(420):
     frame = frames[i*n:(i+1)*n]
     luma.append(statistics.mean(frame))
     if i:
@@ -39,5 +39,5 @@ for i in range(210):
 assert min(luma) > 5, 'Check for dark frames'
 assert min(motion) > 0, 'Check for duplicate frames'
 assert max(motion) < 30, 'Check for discontinuities'
-print(f'{len(luma)} frames at 30 fps. Mean 8-bit luma {min(luma):.2f}–{max(luma):.2f}.')
+print(f'{len(luma)} frames at 60 fps. Mean 8-bit luma {min(luma):.2f}–{max(luma):.2f}.')
 print(f'Mean absolute changes {min(motion):.2f}–{max(motion):.2f} per frame.')

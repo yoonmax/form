@@ -65,6 +65,7 @@ struct Light {
 int W,H;
 vector<Light> image;
 vector<unsigned char> rgb;
+// The original bass control signal is sampled at 30 Hz independently of video.
 array<float,210> envelope;
 float energy(float t){
   float f=max(0.f,min(t*30,208.999f));
@@ -196,7 +197,7 @@ int main(int argc,char **argv){
   if(argc!=6){fprintf(stderr,"render WIDTH FIRST END_EXCLUSIVE STEP SAMPLES\n");return 2;}
   W=atoi(argv[1]);H=W*9/16;
   int first=atoi(argv[2]),end=atoi(argv[3]),step=atoi(argv[4]),samples=atoi(argv[5]);
-  if(W<128 || W>7680 || W%16 || first<0 || end>210 || end<=first ||
+  if(W<128 || W>7680 || W%16 || first<0 || end>420 || end<=first ||
      step<1 || samples<1 || samples>256)return 2;
   ifstream f("../audio/envelope.txt");
   for(int i=0;i<210;i++){
@@ -207,7 +208,7 @@ int main(int argc,char **argv){
   image.resize(W*H);rgb.resize(W*H*3);
   for(int n=first;n<end;n+=step){
     fill(image.begin(),image.end(),Light{});
-    for(int j=0;j<samples;j++)expose((n+.23f*((j+.5f)/samples-.5f))/30,1.f/samples);
+    for(int j=0;j<samples;j++)expose((n+.23f*((j+.5f)/samples-.5f))/60,1.f/samples);
     resolve();fprintf(stderr,"Rendered %d\n",n);
   }
 }

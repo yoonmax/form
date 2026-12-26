@@ -28,7 +28,7 @@ def bake(root,sc,cam,groups,lights,shade):
             a=np.column_stack((co[vert[loops]],np.full(len(loops),i,np.float32),normal[loops],col[:,4],col[:,:3],col[:,5],col[:,3],np.zeros((len(loops),3),np.float32)))
             a.tofile(file)
     with (out/'stage.bin').open('wb') as file:
-        for f in range(1,1051):
+        for f in range(sc.frame_start,sc.frame_end+1):
             sc.frame_set(f)
             stage=np.zeros((64,4),np.float32)
             def vec(j,v,w=0):stage[j]=[*v,w]

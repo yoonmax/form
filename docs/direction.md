@@ -2,7 +2,7 @@
 
 The visual motif is a single closed loop. A travelling highlight draws the arch. The same line recurs at the chamfer around each cup, around the moving diaphragm and in the pressure fronts. The cut from black to porcelain happens through a change in illumination during the final assembly.
 
-## Storyboard and shot list · 30 fps
+## Storyboard and shot list · 60 fps
 
 | Seconds | Board | Lens and action | Sound cue |
 |---|---|---|---|

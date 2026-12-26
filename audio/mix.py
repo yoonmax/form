@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy==2.5.2", "scipy==1.18.1"]
 # ///
-"""FORM • stereo printmaster and an envelope sampled at the 30 fps picture clock."""
+"""FORM • stereo printmaster and a 30 Hz bass envelope for the particle simulation."""
 from pathlib import Path
 from fractions import Fraction
 import numpy as np
@@ -173,7 +173,7 @@ mix *= np.interp(T, np.arange(len(peaks)) / 1000, gain_curve)[:, None]
 assert np.max(np.abs(mix)) <= .95
 wavfile.write(ROOT / "form.wav", SR, np.rint(mix * 32767).astype('<i2'))
 
-# One RMS estimate per animation frame from the actual printmaster.
+# Keep the original 30 Hz control curve independent of the video frame rate.
 bass = eq(mix.mean(axis=1), 185)
 window = bass[16 * SR:23 * SR].reshape(210, SR // 30)
 env = np.sqrt(np.mean(window ** 2, axis=1))

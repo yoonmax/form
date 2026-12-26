@@ -25,6 +25,6 @@ All three 48 kHz stereo WAVs were generated expressly for this film with the Sou
 | 23–29 s | Five increasingly heavy contacts land at 24.5, 25.5, 26.5, 27.5 and 28.5 s. Each combines a sharply timed tick and a cushioned body. |
 | 29–35 s | A full chord at 29 s resolves to its own upper partials played at half speed near 32 s. The room decays through the title hold. |
 
-The low frequencies are centered for mono translation. A short room preserves the clicks while a separate diffuse return extends the glassy material. Both use a fixed seed. The amplitude trace contains 210 normalized RMS values, sampled at 30 fps from the mixed signal below 185 Hz. Row one starts at 16 s.
+The low frequencies are centered for mono translation. A short room preserves the clicks while a separate diffuse return extends the glassy material. Both use a fixed seed. The amplitude trace contains 210 normalized RMS values, sampled at 30 Hz from the mixed signal below 185 Hz. Row one starts at 16 s.
 
 The reference mix measures 35.000 s, 1,680,000 samples per channel, 48 kHz, stereo PCM16, −16.4 LUFS integrated and −1.3 dBTP. To check a rebuild, run `ffmpeg -i audio/form.wav -af ebur128=peak=true -f null -`.

@@ -4,7 +4,7 @@ The landing view uses a studio render and a timeline sampled from the soundtrack
 
 ## Run locally
 
-Use Node.js 22.12 or later and npm. From this directory, install the locked dependencies with `npm ci`. Place the [1080p release](https://github.com/yoonmax/form/releases/latest) in `public/form.mp4`, then use `npm run dev`. This movie is distributed separately from the Git source.
+Use Node.js 22.12 or later and npm. From this directory, install the locked dependencies with `npm ci`. Place the [1080p60 release](https://github.com/yoonmax/form/releases/latest) in `public/form.mp4`, then use `npm run dev`. This movie is distributed separately from the Git source.
 
 To update the waveform and hover previews after changing the 35-second edit, run `npm run timeline` with FFmpeg on the path. This writes `src/peaks.json` and `public/frames.jpg`. The latter contains two seek previews per second. Deploy `dist/` after `npm run build` and use `npm run preview` to check the static build locally.
 

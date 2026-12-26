@@ -26,8 +26,8 @@ r.use_persistent_data=True
 r.use_motion_blur=True;r.motion_blur_shutter=.36
 r.resolution_x=int(os.getenv('WIDTH','768'));r.resolution_y=r.resolution_x*9//16;r.resolution_percentage=100
 r.image_settings.file_format='PNG';r.image_settings.color_mode='RGB';r.image_settings.compression=15
-r.fps=30
-sc.frame_start=1;sc.frame_end=1050
+r.fps=60
+sc.frame_start=1;sc.frame_end=35*r.fps
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
 sc.world=bpy.data.worlds.new('Studio');w=sc.world;w.use_nodes=True
 nodes=w.node_tree.nodes
@@ -147,29 +147,29 @@ def pose(t):
     cam.data.shift_x=-.194*ease(t,29.95,32.1)
     if os.getenv('STILLS') or os.getenv('ART'):
         cam.data.shift_x=0
-        if frame==91 or frame==1000 or frame==94:
+        if frame in (181,1999,187):
             shoot((0,0,-.025),48,14,4.96,72,-14,9,-.35)
-        if frame in (91,94):
+        if frame in (181,187):
             shade.inputs[1].default_value=(.0006,.001,.002,1)
             shade.inputs[2].default_value=(.027,.033,.044,1)
             for sock in [shade.inputs[1],shade.inputs[2]]:keyframe(sock,'default_value')
             for ob,powr in [(key,300),(strip,240),(top,165),(fill,102),(under,49)]:
                 ob.data.energy=powr
                 keyframe(ob.data,'energy')
-    r.motion_blur_shutter=.001 if os.getenv('ART') or frame in (120,121,180,181,225,226,270,271) else .34
+    r.motion_blur_shutter=.001 if os.getenv('ART') or frame in (240,241,360,361,450,451,540,541) else .34
     keyframe(sc,'render.motion_blur_shutter')
     keyframe(cam,'location','rotation_quaternion')
     keyframe(cam.data,'lens','shift_x');keyframe(cam.data.dof,'focus_distance','aperture_fstop')
 
-for frame in sorted(set(range(1,1051,3))|{120,180,225,270,1050}):
-    pose((frame-1)/30)
-for name,frame in [('Outline',1),('Weave',121),('Pivot',181),('Signature',226),('Separation',271),('Pressure',481),('Return',691),('Portrait',871)]:sc.timeline_markers.new(name,frame=frame)
-sc.frame_set(886)
+for frame in range(sc.frame_start,sc.frame_end+1):
+    pose((frame-1)/r.fps)
+for name,frame in [('Outline',1),('Weave',241),('Pivot',361),('Signature',451),('Separation',541),('Pressure',961),('Return',1381),('Portrait',1741)]:sc.timeline_markers.new(name,frame=frame)
+sc.frame_set(1771)
 if os.getenv('SAVE'):
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(root/'delivery/FORM.blend'),compress=True)
 if os.getenv('STILLS'):
-    for name,f in [('poster',91),('hero',1000),('exploded',379),('macro',202)]:
+    for name,f in [('poster',181),('hero',1999),('exploded',757),('macro',403)]:
         path=root/'delivery'/(name+'.png')
         if path.exists(): continue
         sc.frame_set(f)

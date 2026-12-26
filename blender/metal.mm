@@ -34,7 +34,7 @@ int main(int argc,char** argv) {
         auto tests=[gpu newDepthStencilStateWithDescriptor:desc];
         NSData *geometry=[NSData dataWithContentsOfFile:@"tmp/mesh.bin" options:NSDataReadingMappedIfSafe error:&err];
         NSData *animation=[NSData dataWithContentsOfFile:@"tmp/stage.bin"];
-        if(!geometry||animation.length!=1050*1024)return 1;
+        if(!geometry||animation.length!=2100*1024)return 1;
         auto mesh=[gpu newBufferWithBytes:geometry.bytes length:geometry.length options:MTLResourceStorageModeShared];
         const float *data=(const float*)animation.bytes;
         auto target=[MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA16Float width:width height:height mipmapped:NO];
@@ -66,7 +66,7 @@ int main(int argc,char** argv) {
                     float stage[256];
                     float dt=((i+.5f)/samples-.5f)*state[19];
                     int off=dt>0?256:-256;
-                    if((frame==1&&dt<0)||(frame==1050&&dt>0)||state[19]<.01)dt=0,off=0;
+                    if((frame==1&&dt<0)||(frame==2100&&dt>0)||state[19]<.01)dt=0,off=0;
                     for(int j=0;j<256;j++)stage[j]=state[j]+fabsf(dt)*(state[j+off]-state[j]);
                     float a=2.39996323*i,b=stage[18]*sqrtf((i+.5f)/samples);
                     stage[236]=cosf(a)*b;stage[237]=sinf(a)*b;
