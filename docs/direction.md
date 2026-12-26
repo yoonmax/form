@@ -16,6 +16,8 @@ The visual motif is a single closed loop. A travelling highlight draws the arch.
 | 23–29 | The rings resolve into the physical driver | Withdraw on a single curve while the layers seat in order and the studio washes to ivory | Five contacts |
 | 29–35 | A centered portrait resolves into an asymmetric lockup | Settle on the polished outer cup. Leave room for the name and line to breathe | Harmonic release |
 
+![Nine storyboard frames from the finished film](storyboard.jpg)
+
 ## Lighting reference
 
 The [Tech Shoot by Yechiel Orgel](https://fstoppers.com/media/802814) informed the use of narrow reflected strips alongside softer texture light. [Dark metal product photography](https://www.man-man.nl/0-bowers-wilkins-james-bond-headphones/) informed the contrast between etched lettering and rolled edges. No reference imagery or model assets are incorporated.

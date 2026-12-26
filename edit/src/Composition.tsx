@@ -11,9 +11,9 @@ export const Titles = () => {
   const frame=useCurrentFrame();
   return <AbsoluteFill style={{fontFamily:'Manrope',color:'#101214'}}>
     <Interactive.Div name="Engineering" from={305} durationInFrames={102}
-      style={{position:'absolute',left:2660,top:414,fontSize:77,fontWeight:420,letterSpacing:-3,color:'#eef0f4',
-        opacity:interpolate(frame,[305,331,384,406],[0,1,1,0],dissolve),
-        translate:interpolate(frame,[305,345],['0px 55px','0px 0px'],ease)}}>
+      style={{position:'absolute',left:2720,top:414,fontSize:77,fontWeight:420,letterSpacing:-3,color:'#eef0f4',
+        opacity:interpolate(frame,[324,345,384,406],[0,1,1,0],dissolve),
+        translate:interpolate(frame,[324,351],['0px 55px','0px 0px'],ease)}}>
       Precision in every layer.
     </Interactive.Div>
     <Interactive.Div name="Wordmark" from={919} durationInFrames={131}

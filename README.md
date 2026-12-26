@@ -8,7 +8,7 @@
 
 A narrow light draws the first line. Follow it over the knit, along the titanium cup and through the mechanism. The camera slips between the cushion and the driver as its diaphragm resolves into a field of silver particles. Five mechanical contacts close the assembly in a warm studio.
 
-[Storyboard and shot list](docs/direction.md) · [Recording and mix](audio/README.md) · [Pressure simulation](wave/README.md) · [Viewer controls](web/README.md) · [Asset register](ASSETS.md)
+[Storyboard and shot list](docs/direction.md) · [Recording and mix](audio/README.md) · [Pressure simulation](wave/README.md) · [Viewer controls](web/README.md) · [Asset register](ASSETS.md) · [Validation](docs/validation.md)
 
 ## Downloads
 
@@ -48,6 +48,7 @@ bash blender/render.sh
 bash edit/media.sh
 bash edit/titles.sh
 bash edit/master.sh
+python3 edit/check.py
 bash edit/archive.sh
 ```
 
