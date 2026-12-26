@@ -1,0 +1,16 @@
+.DS_Store
+.vercel/
+node_modules/
+dist/
+tmp/
+delivery/
+*.blend[0-9]*
+*.log
+__pycache__/
+PROMPT.md
+/edit/public/*
+/web/public/form.mp4
+/wave/wave.mp4
+
+.env*
+.playwright-cli
